@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>YL Bijuterias | Atacado em São Paulo</title>
+<meta content="YL Bijuterias Importadas no Atacado — 精选商品、批发价格、门店自提，巴西全境发货。" name="description"/>
+<link href="assets/favicon-512.png" rel="icon" type="image/png" sizes="512x512"/>
+<link href="assets/favicon-512.png" rel="apple-touch-icon" sizes="512x512"/>
+<style>
+    :root{
+      --cream:#f8f3e8;
+      --cream-2:#efe6d5;
+      --paper:#fffdf8;
+      --ink:#2f2a25;
+      --text:#434343;
+      --muted:#666666;
+      --line:#e2d7c1;
+      --brown:#4a3f35;
+      --gold:#a98b5b;
+      --green:#25d366;
+      --green-dark:#128c4b;
+      --shadow:0 18px 45px rgba(74,63,53,.10);
+      --radius:18px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--text);font-family:Roboto,Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    img,iframe,video{max-width:100%}
+    img{display:block}
+    button,input{font:inherit}
+    .container{width:min(var(--max),calc(100% - 36px));margin-inline:auto}
+    .section{padding:72px 0}
+    .section-title{margin:0;color:#434343;font-size:clamp(26px,3.5vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
+    .section-sub{margin:14px 0 0;color:var(--muted);font-size:15px}
+    .zh{display:block;color:var(--muted);font-size:.82em;margin-top:5px;font-weight:400}
+
+    /* ===== Top notice ===== */
+    .notice{height:38px;overflow:hidden;background:var(--cream);border-bottom:1px solid var(--line);color:var(--brown)}
+    .notice-track{display:flex;width:max-content;white-space:nowrap;align-items:center;height:100%;animation:marquee 36s linear infinite}
+    .notice:hover .notice-track{animation-play-state:paused}
+    .notice-track span{padding-right:72px;font-size:13.5px;font-weight:500}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ===== Header ===== */
+    .header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,215,193,.9)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .brand img{width:52px;height:auto;object-fit:contain}
+    .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;letter-spacing:.08em;color:var(--ink);white-space:nowrap}
+    .nav-links{display:flex;align-items:center;gap:4px}
+    .nav-links a{padding:9px 12px;border-radius:999px;font-size:14px;color:var(--brown);font-weight:600;white-space:nowrap}
+    .nav-links a:hover{background:var(--cream);color:var(--ink)}
+    .nav-cta{background:var(--green)!important;color:#fff!important;box-shadow:0 8px 20px rgba(37,211,102,.22)}
+    .nav-cta:hover{background:var(--green-dark)!important}
+    .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;align-items:center;justify-content:center}
+    .menu-btn span,.menu-btn span:before,.menu-btn span:after{content:"";display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.2s}
+    .menu-btn span:before{position:absolute;top:-6px}.menu-btn span:after{position:absolute;top:6px}
+    .menu-btn[aria-expanded="true"] span{background:transparent}
+    .menu-btn[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
+    .menu-btn[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
+
+    /* ===== Hero ===== */
+    .hero{padding:68px 0 58px;background:radial-gradient(circle at 85% 10%,rgba(169,139,91,.16),transparent 32%),linear-gradient(180deg,#fffdf8 0%,#fbf6ec 100%)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:54px;align-items:center}
+    .hero-copy{min-width:0}
+    .hero h1{margin:0;color:#434343;font-size:clamp(38px,5.2vw,64px);line-height:.98;font-weight:700;letter-spacing:-.045em}
+    .hero h1 .line2{display:block;margin-top:8px}
+    .hero-sub{margin:24px 0 0;color:#666;font-size:15px;line-height:1.8}
+    .hero-sub .zh{font-size:15px;margin-top:3px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.25;border:1px solid transparent;transition:transform .18s,background .18s,box-shadow .18s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-green{background:var(--green);color:#fff;box-shadow:0 12px 24px rgba(37,211,102,.22)}
+    .btn-green:hover{background:var(--green-dark)}
+    .btn-outline{background:#fff;border-color:var(--line);color:var(--brown)}
+    .btn-outline:hover{background:var(--cream)}
+    .hero-pdf{flex:1 1 100%}
+    .hero-media{min-width:0}
+    .hero-image-wrap{border-radius:26px;overflow:hidden;background:#fff;border:1px solid rgba(220,208,184,.8);box-shadow:var(--shadow)}
+    .hero-image-wrap img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    .experience{text-align:center;margin-top:18px;color:#434343;font-family:Arial,sans-serif;font-size:15px;font-weight:700}
+    .experience small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+
+    /* ===== News ===== */
+    .news{background:#fff}
+    .news-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+    .news-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+    .product-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(74,63,53,.08);transition:transform .2s,box-shadow .2s}
+    .product-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(74,63,53,.13)}
+    .product-image{background:#f6f0e6;aspect-ratio:3/4;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:contain}
+    .product-body{padding:18px;display:flex;flex:1;flex-direction:column;gap:10px}
+    .product-code{font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:800}
+    .product-body h3{margin:0;color:#434343;font-size:18px;line-height:1.35}
+    .product-body p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+    .product-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+    .product-tags span{padding:5px 9px;border-radius:999px;background:var(--cream);color:var(--brown);font-size:12px;font-weight:700}
+    .product-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+    .product-actions .btn{flex:1;min-height:44px;padding:10px 12px;font-size:13.5px}
+    .news-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(74,63,53,.07);transition:transform .2s,box-shadow .2s}
+    .news-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(74,63,53,.13)}
+    .news-image{aspect-ratio:4/3;overflow:hidden;background:var(--cream-2)}
+    .news-image img{width:100%;height:100%;object-fit:contain;background:#fff}
+    .news-body{padding:16px 15px 18px;display:flex;flex:1;flex-direction:column;gap:12px}
+    .news-date{font-weight:700;color:#434343;font-size:14px;line-height:1.45}
+    .news-date span{display:block;color:var(--muted);font-weight:400;font-size:12.5px;margin-top:3px}
+    .news-link{display:inline-block;margin-top:auto;padding:0;border:0;background:none;color:var(--green-dark);font:inherit;font-weight:700;font-size:13.5px;text-align:left;text-decoration:none;cursor:pointer}
+    .news-link:after{content:" →"}
+    /* ===== Categories ===== */
+    .categories{background:var(--cream)}
+    .cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+    .cat-card{min-height:128px;display:flex;flex-direction:column;justify-content:center;padding:22px;border-radius:17px;background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:0 8px 22px rgba(74,63,53,.06);transition:.2s}
+    .cat-card:hover{transform:translateY(-3px);border-color:#c9b894;background:#fff}
+    .cat-card strong{font-size:18px;color:#434343;line-height:1.35}
+    .cat-card span{display:block;color:var(--muted);font-size:14px;margin-top:7px}
+    .cat-card .arrow{margin-top:12px;color:var(--gold);font-weight:700;font-size:14.5px}
+
+    /* ===== Store ===== */
+    .store{background:#fff}
+    .store-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:stretch;margin-top:30px}
+    .map-card,.info-card,.hours-card,.wechat-card{border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 12px 30px rgba(74,63,53,.07)}
+    .map-card{overflow:hidden;min-height:420px}
+    .map-card iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+    .info-card{padding:28px}
+    .info-card h3{margin:0;color:#434343;font-size:24px;line-height:1.25}
+    .address{margin:16px 0 0;color:var(--muted);font-size:15px;line-height:1.75}
+    .address strong{color:var(--ink)}
+    .map-link{display:inline-flex;margin-top:18px;color:var(--green-dark);font-weight:700}
+    .hours-card{padding:22px;margin-top:18px}
+    .hours-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid #f0ece4}
+    .hours-head strong{font-size:15px;color:#111}
+    .status-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+    .status-badge .dot{width:8px;height:8px;border-radius:50%;background:#9ca3af}
+    .status-badge.open{background:#dcfce7;color:#166534}.status-badge.open .dot{background:#22c55e}
+    .status-badge.closed{background:#f3f4f6;color:#4b5563}
+    .hours-row{display:flex;justify-content:space-between;gap:18px;padding:7px 0;color:#374151;font-size:14px}
+    .hours-row span:last-child{font-weight:700;text-align:right}
+    .hours-row.holiday{color:#9ca3af}
+    .wechat-card{padding:18px;margin-top:18px}
+    .wechat-label{font-size:13px;color:var(--muted);margin-bottom:9px}
+    .copy-row{display:flex;gap:10px}
+    .copy-row input{min-width:0;flex:1;border:1px solid #ddd;border-radius:10px;padding:11px 12px;color:#333;background:#fff}
+    .copy-btn{border:0;border-radius:10px;padding:0 18px;background:#111;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+    .copy-btn.copied{background:var(--green-dark)}
+    .wa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+    .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 16px;border-radius:12px;background:var(--green);color:#fff;font-weight:700;text-align:center;box-shadow:0 12px 24px rgba(37,211,102,.18)}
+    .wa-btn:hover{background:var(--green-dark)}
+    .wa-btn small{display:block;font-size:11.5px;font-weight:400;opacity:.9}
+
+    /* ===== Footer ===== */
+    .footer{padding:44px 0 100px;background:#2f2a25;color:#f7f1e6}
+    .footer-grid{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;flex-wrap:wrap}
+    .footer-brand{display:flex;gap:14px;align-items:center}
+    .footer-brand img{width:54px;height:auto;background:#fff;border-radius:12px;padding:5px}
+    .footer-brand strong{display:block;font-family:Georgia,serif;letter-spacing:.08em;font-size:18px}
+    .footer-brand span{display:block;color:#c9bfae;font-size:13px;margin-top:3px}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+    .footer-links a{color:#e8ddcb}
+    .footer-links a:hover{color:#fff}
+    .footer-note{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);color:#bdb2a1;font-size:12.5px}
+    .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 14px 30px rgba(18,140,75,.35)}
+    .float-wa svg{width:31px;height:31px;fill:#fff}
+
+    /* ===== Responsive ===== */
+    @media (max-width:960px){
+      .hero-grid,.store-grid{grid-template-columns:1fr}
+      .hero{padding-top:48px}
+      .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .map-card,.map-card iframe{min-height:340px}
+    }
+    @media (max-width:760px){
+      .container{width:min(100% - 28px,var(--max))}
+      .section{padding:56px 0}
+      .menu-btn{display:flex}
+      .nav-links{position:absolute;left:14px;right:14px;top:calc(100% + 8px);display:none;flex-direction:column;align-items:stretch;gap:6px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:13px 14px;border-radius:12px}
+      .nav-cta{text-align:center}
+      .brand img{width:44px}.brand-name{font-size:15px}
+      .hero h1{font-size:clamp(36px,11vw,52px)}
+      .hero-actions .btn{width:100%}
+      .news-grid,.product-grid,.cat-grid,.wa-grid{grid-template-columns:1fr}
+      .news-head{display:block}
+      .info-card{padding:22px}
+      .copy-row{flex-direction:column}
+      .copy-btn{min-height:44px}
+      .footer-grid{flex-direction:column}
+      .float-wa{right:14px;bottom:14px;width:54px;height:54px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .notice-track{animation:none;padding-left:0}
+      *{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+<div aria-label="Aviso importante" class="notice">
+<div class="notice-track">
+<span>✨ Atacado de Bijuterias e Acessórios | Enviamos para todo o Brasil via Correios, Transportadora e Ônibus (Brás/25 de Março) · 全巴西发货，支持大巴代发与门店自提！</span>
+<span>✨ Atacado de Bijuterias e Acessórios | Enviamos para todo o Brasil via Correios, Transportadora e Ônibus (Brás/25 de Março) · 全巴西发货，支持大巴代发与门店自提！</span>
+</div>
+</div>
+<header class="header">
+<div class="container nav">
+<a aria-label="YL Bijuterias 首页" class="brand" href="#inicio">
+<img alt="YL Bijuterias Logo" src="assets/logo.png"/>
+<span class="brand-name">YL BIJUTERIAS</span>
+</a>
+<button aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menu / 打开菜单" class="menu-btn" id="menuBtn"><span></span></button>
+<nav class="nav-links" id="navLinks">
+<a href="#inicio">Início│首页</a>
+<a href="#novidades">Novidades│新品</a>
+<a href="#categorias">Categorias│类别</a>
+<a href="https://drive.google.com/drive/folders/1NVr6Mw7LnxDZu-yZ8zv185ohm43UQm17?usp=drive_link" rel="noopener" target="_blank">Catálogo PDF│下载</a>
+<a class="nav-cta" href="https://wa.me/5511952225192?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20quero%20informa%C3%A7%C3%B5es%20de%20atacado." rel="noopener" target="_blank">WhatsApp</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="inicio">
+<div class="container hero-grid">
+<div class="hero-copy">
+<h1>YL Bijuterias Importadas<span class="line2">no Atacado</span></h1>
+<p class="hero-sub">
+            Produtos selecionados | Preços de atacado | Retirada na loja e envio para todo o Brasil
+            <span class="zh">精选商品｜批发价格｜门店自提，巴西全境发货</span>
+</p>
+<div class="hero-actions">
+<a class="btn btn-outline hero-pdf" href="https://drive.google.com/drive/folders/1NVr6Mw7LnxDZu-yZ8zv185ohm43UQm17?usp=drive_link" rel="noopener" target="_blank">Baixar catálogo PDF / 下载目录</a>
+</div>
+</div>
+<div class="hero-media">
+<div class="hero-image-wrap">
+<img alt="YL Bijuterias 批发饰品展示" loading="eager" onerror="this.closest('.hero-image-wrap').classList.add('image-fallback');this.style.display='none'" src="https://p5-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/53533e12c90f45a5a4099f8928880580.jpeg~tplv-a9rns2rl98-image-qvalue.jpeg?lk3s=8e244e95&amp;rcl=20261228101248069469109F477C13F5D8&amp;rrcfp=1860f75c&amp;x-expires=1799028768&amp;x-signature=372tpxNtSvo3BF5OKQWR8GacCvo%3D" style="width: 574.641px"/>
+</div>
+<div class="experience">17 anos de confiança no atacado<small>17年批发，值得信赖</small></div>
+</div>
+</div>
+</section>
+<section class="section news" id="novidades">
+<div class="container">
+<div class="news-head">
+<div>
+<h2 class="section-title">Novidades Chegaram!<span class="zh">新品到货</span></h2>
+<p class="section-sub">Confira os álbuns de produtos e as datas das novas chegadas. 查看各批次新品相册。</p>
+</div>
+</div>
+<div class="news-grid">
+<article class="news-card">
+<a class="news-image" href="https://photos.google.com/share/AF1QipML-ZDbng1fHycxr2VEgCg1UQ6ONWhM8hCU1JAZQHclctgpd3lcacCZjYagTXHUvA?key=THB4aEphTklZeFpJQ0hFbUVjRGRhb2JsNUYyRGt3" rel="noopener" target="_blank">
+<img alt="Novidades 16/12/2026 / 新品 16/12/2026" loading="lazy" src="assets/news/2026-12-16.jpg"/>
+</a>
+<div class="news-body">
+<div class="news-date">Novidades Chegaram! 👆<span>新品 16/12/2026</span></div>
+<a class="news-link" href="https://photos.google.com/share/AF1QipML-ZDbng1fHycxr2VEgCg1UQ6ONWhM8hCU1JAZQHclctgpd3lcacCZjYagTXHUvA?key=THB4aEphTklZeFpJQ0hFbUVjRGRhb2JsNUYyRGt3" rel="noopener" target="_blank">Ver fotos / 查看图片</a>
+</div>
+</article>
+<article class="news-card">
+<a class="news-image" href="https://photos.google.com/share/AF1QipMn913ZDZ0CrH1scl9-6R5e2euHU6WTwXmJ4grcB2rzGr9WgIWEUOY_wmslMzEIMg?key=Qk8xQ3kyTUVxS1hjSVlNVndkZHE4Y2NFX21yZWpR" rel="noopener" target="_blank">
+<img alt="Novidades 21/11/2026 / 新品 21/11/2026" loading="lazy" src="assets/news/2026-11-21.jpg"/>
+</a>
+<div class="news-body">
+<div class="news-date">Novidades Chegaram! 👆<span>新品 21/11/2026</span></div>
+<a class="news-link" href="https://photos.google.com/share/AF1QipMn913ZDZ0CrH1scl9-6R5e2euHU6WTwXmJ4grcB2rzGr9WgIWEUOY_wmslMzEIMg?key=Qk8xQ3kyTUVxS1hjSVlNVndkZHE4Y2NFX21yZWpR" rel="noopener" target="_blank">Ver fotos / 查看图片</a>
+</div>
+</article>
+<article class="news-card">
+<a class="news-image" href="https://photos.app.goo.gl/GHnoo4bNsSzvr7cR7" rel="noopener" target="_blank">
+<img alt="Novidades 21/10/2026 / 新品 21/10/2026" loading="lazy" src="assets/news/2026-10-21.jpg"/>
+</a>
+<div class="news-body">
+<div class="news-date">Novidades Chegaram! 👆<span>新品 21/10/2026</span></div>
+<a class="news-link" href="https://photos.app.goo.gl/GHnoo4bNsSzvr7cR7" rel="noopener" target="_blank">Ver fotos / 查看图片</a>
+</div>
+</article>
+<article class="news-card">
+<a class="news-image" href="https://photos.app.goo.gl/wRHbJus8YJirjEgC7" rel="noopener" target="_blank">
+<img alt="Novidades 01/10/2026 / 新品 01/10/2026" loading="lazy" src="assets/news/2026-10-01.jpg"/>
+</a>
+<div class="news-body">
+<div class="news-date">Novidades Chegaram! 👆<span>新品 01/10/2026</span></div>
+<a class="news-link" href="https://photos.app.goo.gl/wRHbJus8YJirjEgC7" rel="noopener" target="_blank">Ver fotos / 查看图片</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="section categories" id="categorias">
+<div class="container">
+<h2 class="section-title">Categorias<span class="zh">产品类别</span></h2>
+<div class="cat-grid">
+<a class="cat-card" href="https://photos.app.goo.gl/APmuZubdANjr3BNi8" rel="noopener" target="_blank"><strong>Acessórios de Cabelo</strong><span>发饰</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/5qB4vNZ6A7bk9wHp8" rel="noopener" target="_blank"><strong>Aço inoxidável</strong><span>不锈钢饰品</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/PckYPouqKqk3Tfza8" rel="noopener" target="_blank"><strong>Brincos</strong><span>耳环</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/XKgEfUSTJD11bWay9" rel="noopener" target="_blank"><strong>Colares</strong><span>项链</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/21s1fu71eREcGGU67" rel="noopener" target="_blank"><strong>Conjuntos Colares e Brincos</strong><span>项链耳环套装</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/i9q1SZxGQfAcTP9RA" rel="noopener" target="_blank"><strong>Pulseira</strong><span>手链</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/uzS2dQeyNrHoWvTi7" rel="noopener" target="_blank"><strong>Anéis</strong><span>戒指</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/njqeeRYv6Jw3L3Vf9" rel="noopener" target="_blank"><strong>Embalagens, Chaveiros e Porta-moedas</strong><span>包装袋/钥匙扣/零钱包</span><span class="arrow">Ver álbum →</span></a>
+<a class="cat-card" href="https://photos.app.goo.gl/J2PzaLJjtEHF5aAX8" rel="noopener" target="_blank"><strong>Acessórios de Maquiagem</strong><span>美妆工具</span><span class="arrow">Ver álbum →</span></a>
+</div>
+</div>
+</section>
+<section class="section store" id="contato">
+<div class="container">
+<h2 class="section-title">Loja Física<span class="zh">门店地址</span></h2>
+<div class="store-grid">
+<div class="map-card">
+<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps-api-ssl.google.com/maps?hl=zh-CN&amp;ll=-23.540135,-46.63214&amp;output=embed&amp;q=-23.540132,-46.632188&amp;z=17" title="Mapa da loja / 门店地图"></iframe>
+</div>
+<div>
+<div class="info-card">
+<h3>Rua Vinte e Cinco de Março, 1091</h3>
+<p class="address"><strong>Centro, São Paulo - SP</strong><br/>01021-200<br/>圣保罗市中心，25 de Março 街 1091 号</p>
+<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Vinte+e+Cinco+de+Mar%C3%A7o%2C+1091%2C+Centro%2C+S%C3%A3o+Paulo+-+SP%2C+01021-200" rel="noopener" target="_blank">Como chegar / 导航到店 →</a>
+</div>
+<div class="hours-card">
+<div class="hours-head">
+<strong>Horário de atendimento:</strong>
+<span class="status-badge closed" id="liveStatus"><span class="dot"></span>Carregando...</span>
+</div>
+<div class="hours-row"><span>Segunda a Sexta / 周一至周五</span><strong>08:00 - 17:30</strong></div>
+<div class="hours-row"><span>Sábado / 周六</span><strong>08:00 - 13:00</strong></div>
+<div class="hours-row"><span>Domingo / 周日</span><strong>08:00 - 13:00</strong></div>
+<div class="hours-row holiday"><span>Feriado / 节假日</span><span>Fechado / 休息</span></div>
+</div>
+<div class="wechat-card">
+<div class="wechat-label">商家微信 / WeChat：361984236</div>
+<div class="copy-row">
+<input aria-label="商家微信号" id="wechatValue" readonly="" type="text" value="商家微信：361984236"/>
+<button class="copy-btn" data-copy="wechatValue" type="button">复制</button>
+</div>
+</div>
+<div class="wa-grid">
+<a class="wa-btn" href="https://wa.me/5511952225192?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20quero%20informa%C3%A7%C3%B5es%20de%20atacado." rel="noopener" target="_blank">
+<span>Falar no WhatsApp-1091<small>WhatsApp 1091 咨询</small></span>
+</a>
+<a class="wa-btn" href="https://wa.me/5511949259999?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20quero%20informa%C3%A7%C3%B5es%20de%20atacado." rel="noopener" target="_blank">
+<span>Falar no WhatsApp-479<small>WhatsApp 479 咨询</small></span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<img alt="YL Bijuterias" src="assets/logo.png"/>
+<div><strong>YL BIJUTERIAS</strong><span>Atacado de bijuterias e acessórios · 饰品批发</span></div>
+</div>
+<div class="footer-links">
+<a href="#inicio">Início│首页</a>
+<a href="#novidades">Novidades│新品</a>
+<a href="#categorias">Categorias│类别</a>
+<a href="https://instagram.com/ylbijuterias" rel="noopener" target="_blank">Instagram @ylbijuterias</a>
+</div>
+</div>
+<div class="footer-note">© YL Bijuterias. Rua Vinte e Cinco de Março, 1091 — Centro, São Paulo/SP. 门店自提与巴西全境发货。</div>
+</div>
+</footer>
+<a aria-label="WhatsApp 咨询" class="float-wa" href="https://wa.me/5511952225192?text=Ol%C3%A1%2C%20vi%20seu%20site%20e%20quero%20informa%C3%A7%C3%B5es%20de%20atacado." rel="noopener" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 32 32"><path d="M16 3.2C9 3.2 3.3 8.9 3.3 15.9c0 2.2.6 4.3 1.6 6.1L3.2 28.8l7-1.8c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.7S23 3.2 16 3.2zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.3-.2-4.1 1.1 1.1-3.9-.2-.3c-1-1.6-1.5-3.4-1.5-5.3 0-5.8 4.7-10.5 10.5-10.5s10.5 4.7 10.5 10.5S21.8 26.3 16 26.3zm5.8-9.1c-.3-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1-1.4-.7-2.3-1.2-3.2-2.7-.2-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.4-.2-.7-.4z"></path></svg>
+</a>
+<script>
+      const noticeTrack=document.querySelector('.notice-track');
+      if(noticeTrack){
+        noticeTrack.style.animation='none';
+        let noticeX=0;
+        let noticeLast=performance.now();
+        let noticePaused=false;
+        noticeTrack.addEventListener('mouseenter',()=>{noticePaused=true});
+        noticeTrack.addEventListener('mouseleave',()=>{noticePaused=false});
+        function noticeStep(now){
+          const dt=noticePaused?0:now-noticeLast;
+          noticeLast=now;
+          const half=noticeTrack.scrollWidth/2;
+          if(half>0){
+            noticeX-=dt*0.055;
+            if(noticeX<=-half) noticeX+=half;
+            noticeTrack.style.transform=`translateX(${noticeX}px)`;
+          }
+          requestAnimationFrame(noticeStep);
+        }
+        requestAnimationFrame(noticeStep);
+      }
+
+      const menuBtn=document.getElementById('menuBtn');
+      const navLinks=document.getElementById('navLinks');
+      menuBtn.addEventListener('click',()=>{
+        const open=navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded',String(open));
+      });
+      navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+      }));
+
+      document.querySelectorAll('[data-copy]').forEach(btn=>{
+        btn.addEventListener('click',async()=>{
+          const input=document.getElementById(btn.dataset.copy);
+          const text=input.value;
+          try{
+            await navigator.clipboard.writeText(text);
+          }catch(e){
+            input.select();
+            document.execCommand('copy');
+          }
+          const old=btn.textContent;
+          btn.textContent='已复制';
+          btn.classList.add('copied');
+          setTimeout(()=>{btn.textContent=old;btn.classList.remove('copied');},1500);
+        });
+      });
+
+      const status=document.getElementById('liveStatus');
+      function updateStatus(){
+        const now=new Date();
+        const day=now.getDay();
+        const h=now.getHours();
+        const m=now.getMinutes();
+        let open=false;
+        if(day>=1&&day<=5) open=h>8||(h===8&&m>=0)&&(h<17||(h===17&&m<=30));
+        if(day===0||day===6) open=h>=8&&h<13;
+        status.className='status-badge '+(open?'open':'closed');
+        status.innerHTML='<span class="dot"></span>'+(open?'Aberto / 营业中':'Fechado / 已打烊');
+      }
+      updateStatus();
+      setInterval(updateStatus,60000);
+    })();
+  </script>
+</body>
+</html>
